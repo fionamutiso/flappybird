@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flappy Bird</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hud" aria-label="Game HUD">
+        <div class="score-wrap" aria-live="polite">
+          <div class="label">Score</div>
+          <div class="score" id="scoreLabel">0</div>
+        </div>
+
+        <div class="hud-actions">
+          <button class="pill-btn" id="soundToggleBtn" type="button" aria-pressed="true">
+            Sound: On
+          </button>
+          <button class="pill-btn" id="pauseBtn" type="button">
+            Pause
+          </button>
+        </div>
+      </header>
+
+      <main class="game-wrap">
+        <canvas id="gameCanvas" aria-label="Flappy Bird game canvas"></canvas>
+
+        <section id="startScreen" class="screen" role="dialog" aria-modal="true">
+          <div class="screen-card">
+            <h1 class="title">Flappy Bird</h1>
+            <p class="subtext">Press Space or tap/click to jump.</p>
+            <button class="cta-btn" id="startBtn" type="button">Start</button>
+          </div>
+        </section>
+
+        <section id="gameOverScreen" class="screen hidden" role="dialog" aria-modal="true">
+          <div class="screen-card">
+            <h1 class="title">Game Over</h1>
+            <div class="stat-row">
+              <span class="stat-label">Final score</span>
+              <span class="stat-value" id="finalScore">0</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">High score</span>
+              <span class="stat-value" id="highScore">0</span>
+            </div>
+            <button class="cta-btn" id="retryBtn" type="button">Retry</button>
+            <p class="subtext small">Tip: Keep tapping lightly.</p>
+          </div>
+        </section>
+
+        <section id="pauseScreen" class="screen hidden" role="dialog" aria-modal="true">
+          <div class="screen-card">
+            <h1 class="title">Paused</h1>
+            <p class="subtext">Press Pause or Space to resume.</p>
+            <button class="cta-btn" id="resumeBtn" type="button">Resume</button>
+          </div>
+        </section>
+      </main>
+
+      <p class="mobile-hint">Tap the screen to jump.</p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
